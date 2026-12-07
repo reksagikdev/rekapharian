@@ -171,33 +171,37 @@ body{
 /* LOGO */
 
 .dashboard-logo{
-    width:54px;
-    height:54px;
+    width:48px;
+    height:48px;
 
-    flex-shrink:0;
+    padding:0;
+    margin-right:12px;
+
+    border:0;
+    border-radius:0;
+
+    background:transparent;
+    box-shadow:none;
 
     object-fit:contain;
+    transform:scale(2);
 
-    margin-right:13px;
-
-    padding:3px;
-
-    border-radius:10px;
-
-    border:1px solid #2370a8;
-
-    background:
-        linear-gradient(
-            145deg,
-            #082442,
-            #031426
-        );
-
-    box-shadow:
-        0 0 18px rgba(24,174,240,.10),
-        inset 0 1px 0 rgba(255,255,255,.035);
+    filter:
+        drop-shadow(0 0 2px rgba(255,255,255,.5))
+        drop-shadow(0 0 5px rgba(255,255,255,.3));
 }
 
+.dashboard-brand{
+    position:relative;
+    z-index:1;
+
+    display:flex;
+    align-items:center;
+
+    min-width:0;
+
+    transform:translateX(15px);
+}
 
 /* =========================================================
    BRAND TITLE
@@ -576,8 +580,14 @@ body{
 .panel-title{
     display:flex;
     align-items:center;
-
     gap:9px;
+}
+
+.panel-title > div:last-child{
+    display:flex;
+    flex-direction:column;
+    align-items:flex-start;
+    gap:2px;
 }
 
 .panel-icon{
@@ -607,19 +617,19 @@ body{
 }
 
 .panel-title strong{
-    color:#edf7ff;
-
+    color:#ffffff;
     font-size:10px;
     font-weight:800;
-
     letter-spacing:.5px;
+    line-height:1.2;
 }
 
 .panel-title small{
-    color:#82b7df;
-
+    display:block;
+    color:#ffffff;
     font-size:7px;
     font-weight:600;
+    line-height:1.2;
 }
 
 .panel-header,
@@ -1164,7 +1174,7 @@ body{
         145px
         72px;
 
-    min-height:43px;
+    min-height:38px;
 
     margin:0;
 
@@ -1877,7 +1887,7 @@ body{
 }
 
 .overview-panel .bonus-header{
-    min-height:54px;
+    min-height:48px;
 
     padding:0 15px;
 
@@ -1895,7 +1905,7 @@ body{
 .overview-panel .bonus-header strong{
     color:#fff;
 
-    font-size:12px;
+    font-size:10px;
 
     letter-spacing:.7px;
 }
@@ -1975,13 +1985,13 @@ body{
 }
 
 .overview-panel .action-bar button{
-    height:38px;
+    height:31px;
 
-    padding:0 18px;
+    padding:0 14px;
 
-    border-radius:8px;
+    border-radius:5px;
 
-    font-size:9px;
+    font-size:8px;
 
     box-shadow:
         0 7px 18px rgba(0,0,0,.16);
@@ -2104,9 +2114,9 @@ body{
 ========================================================= */
 
 .overview-panel .action-bar .copy{
-    min-width:120px;
+    min-width:auto;
 
-    width:120px;
+    width:auto;
 
     justify-content:center;
 }
@@ -2157,6 +2167,117 @@ body{
     box-shadow:none !important;
 }
 
+
+/* =========================================================
+   HEADER MINIMALIS - CLEAN
+========================================================= */
+
+.dashboard-header{
+    min-height:75px;
+    padding:12px 15px;
+
+    background:linear-gradient(
+        120deg,
+        #09213d,
+        #06182f 65%,
+        #041329
+    );
+
+    border:1px solid #12385c;
+    border-radius:9px;
+
+    box-shadow:none;
+}
+
+.dashboard-logo{
+    width:48px;
+    height:48px;
+
+    padding:0;
+    margin-right:12px;
+
+    border:0;
+    border-radius:6px;
+
+    background:transparent;
+    box-shadow:none;
+}
+
+.brand-title{
+    gap:5px;
+}
+
+.brand-title strong{
+    font-size:20px;
+    letter-spacing:.5px;
+}
+
+.brand-title span{
+    font-size:7px;
+    letter-spacing:1.3px;
+}
+
+/* AREA TANGGAL TANPA KOTAK */
+
+.dashboard-date{
+    padding:0;
+
+    gap:9px;
+
+    background:transparent;
+    border:0;
+    box-shadow:none;
+}
+
+.dashboard-date-label span:first-child{
+    color:#7898b7;
+    font-size:7px;
+}
+
+.dashboard-date input{
+    width:145px;
+    height:32px;
+
+    padding:0 8px;
+
+    background:#041426;
+
+    border:1px solid #174b76;
+    border-radius:5px;
+
+    font-size:9px;
+}
+
+/* MOBILE */
+
+@media(max-width:600px){
+
+    .dashboard-header{
+        padding:11px;
+        gap:9px;
+        border-radius:8px;
+    }
+
+    .dashboard-logo{
+        width:42px;
+        height:42px;
+    }
+
+    .brand-title strong{
+        font-size:17px;
+    }
+
+    .dashboard-date{
+        padding:0;
+        border:0;
+        background:transparent;
+    }
+
+    .dashboard-date input{
+        width:140px;
+    }
+}
+
 </style>
 </head>
 
@@ -2174,27 +2295,22 @@ body{
     <div class="dashboard-brand">
 
         <img
-    src="bg/logo.webp"
-    alt="Logo"
-    class="dashboard-logo">
+            src="https://i.ibb.co.com/JRBdFWTj/7e0037f3-bfe1-4732-9763-9912761b1ba7.gif"
+            alt="Logo MINITOTO"
+            class="dashboard-logo"
+        >
 
         <div class="brand-title">
-
             <strong>REKAP MINITOTO</strong>
-
-            <span>TRASAKSI HARIAN</span>
-
+            <span>TRANSAKSI HARIAN</span>
         </div>
 
     </div>
 
-
     <div class="dashboard-date">
 
         <div class="dashboard-date-label">
-
             <span>TANGGAL REKAP</span>
-
         </div>
 
         <input
@@ -2205,8 +2321,6 @@ body{
 
     </div>
 
-
-    <!-- tetap dipertahankan untuk fungsi COPY -->
     <span class="tgl header-tgl"></span>
 
 </header>
@@ -2384,7 +2498,7 @@ body{
 
         <span class="status-dot"></span>
 
-        <span>PAYMENT CHANNEL</span>
+        <span>WITHDRAW & PAYMENT CHANNEL</span>
 
     </div>
 
@@ -2406,15 +2520,15 @@ body{
         <div class="payment-name">
 
             <div class="payment-symbol pga-symbol">
-                PG
+                WD
             </div>
 
             <div>
 
-                <strong>PGA</strong>
+                <strong>WITHDRAW</strong>
 
                 <span>
-                    PAYMENT GATEWAY
+                    PGA & VANSON
                 </span>
 
             </div>
@@ -2432,7 +2546,7 @@ body{
         <div class="payment-row">
 
             <div class="payment-label">
-                <strong>TRANSAKSI PGA</strong>
+                <strong>TRANSAKSI WITHDRAW</strong>
             </div>
 
             <div class="payment-label">
@@ -2446,12 +2560,12 @@ body{
         </div>
 
 
-        <!-- DEPOSIT -->
+        <!-- WITHDRAW -->
 
         <div class="payment-row">
 
             <div class="payment-label">
-                DEPOSIT PGA
+                WITHDRAW VANSON
             </div>
 
             <div class="payment-input">
@@ -2701,7 +2815,7 @@ body{
         <div class="payment-row">
 
             <div class="payment-label">
-                DEPO QRIS INACASH
+                DEPO QRIS PGA
             </div>
 
             <div class="payment-input">
@@ -2749,7 +2863,6 @@ body{
 </section>
 
 </div>
-
 
 <!-- =====================================================
      FOOTER
@@ -3061,7 +3174,7 @@ ${utama}`;
 
     if(jenisBonus2 || cashback2){
 
-        txt += `\n${jenisBonus2}`;
+        txt += `\n\n${jenisBonus2}`;
 
         if(periodeCashback2){
 
@@ -3095,116 +3208,77 @@ function copyPga(btn){
 
     let txt = "";
 
+    const tanggal =
+        document.querySelector(".tgl").innerText;
 
+    // WITHDRAW VANSON
     let depoTotal =
-        depoPgaTotal.value;
+        document.getElementById("depoPgaTotal").value;
 
     let depoTrx =
-        depoPgaTrx.value;
-
+        document.getElementById("depoPgaTrx").value;
 
     if(depoTotal || depoTrx){
 
-        txt +=
-`
-DEPO PGA TANGGAL ${document.querySelector(".tgl").innerText}
-`;
+        txt += `WITHDRAW VANSON TANGGAL ${tanggal}\n\n`;
 
         if(depoTotal){
-
-            txt +=
-`
-TOTAL : ${depoTotal}`;
-
+            txt += `TOTAL : ${depoTotal}\n`;
         }
 
         if(depoTrx){
-
-            txt +=
-`
-TRX : ${depoTrx}`;
-
+            txt += `TRX : ${depoTrx}\n`;
         }
 
         txt += "\n\n";
-
     }
 
-
+    // WITHDRAW PGA
     let wdTotal =
-        wdPgaTotal.value;
+        document.getElementById("wdPgaTotal").value;
 
     let wdTrx =
-        wdPgaTrx.value;
-
+        document.getElementById("wdPgaTrx").value;
 
     if(wdTotal || wdTrx){
 
-        txt +=
-`
-WD PGA TANGGAL ${document.querySelector(".tgl").innerText}
-`;
+        txt += `WITHDRAW PGA TANGGAL ${tanggal}\n\n`;
 
         if(wdTotal){
-
-            txt +=
-`
-TOTAL : ${wdTotal}`;
-
+            txt += `TOTAL : ${wdTotal}\n`;
         }
 
         if(wdTrx){
-
-            txt +=
-`
-TRX : ${wdTrx}`;
-
+            txt += `TRX : ${wdTrx}\n`;
         }
 
         txt += "\n\n";
-
     }
 
-
+    // PENCAIRAN PGA
     let cairTotalValue =
-        cairTotal.value;
+        document.getElementById("cairTotal").value;
 
     let cairTrxValue =
-        cairTrx.value;
-
+        document.getElementById("cairTrx").value;
 
     if(cairTotalValue || cairTrxValue){
 
-        txt +=
-`
-PENCAIRAN DANA PGA TANGGAL ${document.querySelector(".tgl").innerText}
-`;
+        txt += `PENCAIRAN PGA TANGGAL ${tanggal}\n\n`;
 
         if(cairTotalValue){
-
-            txt +=
-`
-TOTAL : ${cairTotalValue}`;
-
+            txt += `TOTAL : ${cairTotalValue}\n`;
         }
 
         if(cairTrxValue){
-
-            txt +=
-`
-TRX : ${cairTrxValue}`;
-
+            txt += `TRX : ${cairTrxValue}\n`;
         }
-
     }
-
 
     copyText(txt.trim());
 
     tombolCopy(btn);
-
 }
-
 
 /* =========================================================
    COPY QRIS
@@ -3303,7 +3377,7 @@ TRX : ${vansonTrx.value}`;
 
         txt +=
 `
-DEPO QRIS INACASH TANGGAL ${document.querySelector(".tgl").innerText}
+DEPO QRIS PGA TANGGAL ${document.querySelector(".tgl").innerText}
 `;
 
         if(inacashTotal.value){
