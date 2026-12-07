@@ -921,16 +921,31 @@ body{
     border-radius:6px;
 }
 
+
 .bonus-item-title{
-    margin-bottom:7px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
 
-    color:#c8e2f5;
+    min-height:30px;
 
-    font-size:8px;
+    margin: -6px 1px 12px !important;
+    padding:0 10px;
+	position:relative;top:3px;
+    color:#17202b;
+
+    background:#d8dee5;
+
+    border-bottom:1px solid #8f9aa6;
+    border-radius:5px 5px 0 0;
+
+    font-size:10px;
     font-weight:800;
 
-    letter-spacing:.4px;
+    letter-spacing:.5px;
+    text-align:center;
 }
+
 
 .bonus-input-area{
     display:flex;
@@ -1174,7 +1189,7 @@ body{
         145px
         72px;
 
-    min-height:38px;
+    min-height:30px;
 
     margin:0;
 
@@ -1216,9 +1231,15 @@ body{
 }
 
 .payment-content > .payment-row:first-child .payment-label{
-    color:#17202b !important;
+    display:flex;
+    align-items:center;
+    justify-content:center;
 
+    padding:0 4px;
+
+    color:#17202b !important;
     font-weight:800;
+    text-align:center;
 }
 
 
@@ -1707,6 +1728,63 @@ body{
 }
 
 
+/* OVERVIEW - TABEL LEBIH KE TENGAH DAN RAPI */
+
+.overview-panel .main-form{
+    width:calc(100% - 52px) !important;
+    margin:0 auto !important;
+    padding:0 !important;
+
+    overflow:hidden;
+    border:1px solid #18517f;
+    border-radius:8px;
+}
+
+/* RAPINKAN GARIS BARIS */
+.overview-panel .main-form .form-row{
+    width:100%;
+    margin:0 !important;
+    border-radius:0 !important;
+    border-bottom:1px solid #174a74 !important;
+}
+
+/* BARIS TERAKHIR */
+.overview-panel .main-form .form-row:last-child{
+    border-bottom:0 !important;
+}
+
+/* MOBILE */
+@media(max-width:600px){
+    .overview-panel .main-form{
+        width:calc(100% - 40px) !important;
+    }
+}
+
+
+/* JARAK ATAS DAN BAWAH TABEL OVERVIEW */
+
+.overview-panel .main-form{
+    margin-top:14px !important;
+    margin-bottom:14px !important;
+}
+
+
+/* TEKS DAN INPUT SEDIKIT MASUK KE TENGAH */
+
+.overview-panel .main-form .form-label{
+    padding-left:15px !important;
+}
+
+.overview-panel .main-form .form-input{
+    padding-left:12px !important;
+    padding-right:12px !important;
+}
+
+.overview-panel .main-form .form-input input{
+    padding-left:9px !important;
+}
+
+
 /* GARIS VERTIKAL */
 
 .overview-panel .main-form .form-row > *:first-child{
@@ -1870,105 +1948,135 @@ body{
 
 
 /* =========================================================
-   BONUS DI DALAM OVERVIEW
+   FIX FINAL - PEMISAH OVERVIEW, BONUS, WITHDRAW DAN QRIS
 ========================================================= */
 
-.overview-panel .bonus-panel{
-    margin:0 13px 13px;
+/* OVERVIEW */
+.overview-panel{
+    padding-bottom:14px;
+    overflow:hidden;
+}
 
-    background:#051a32;
-
+/* KONTEN OVERVIEW */
+.overview-panel > .main-form{
+    margin:0 14px 14px;
+    padding:10px;
     border:1px solid #18517f;
+    border-radius:9px;
+    background:#041a32;
+}
 
+/* BONUS MINGGUAN */
+.overview-panel > .bonus-weekly-panel{
+    display:block;
+    width:auto;
+    margin:0 24px 22px !important;
+    padding:0;
+    background:#04162d;
+    border:1px solid #18517f;
     border-radius:11px;
-
-    box-shadow:
-        inset 0 1px 0 rgba(255,255,255,.02);
+    overflow:hidden;
+    box-shadow:0 8px 22px rgba(0,0,0,.16);
 }
 
-.overview-panel .bonus-header{
-    min-height:48px;
-
-    padding:0 15px;
-
-    background:
-        linear-gradient(
-            100deg,
-            #087fc4 0%,
-            #0758ad 50%,
-            #071b36 100%
-        );
-
-    border:0;
+/* ISI BONUS */
+.overview-panel .bonus-weekly-panel .bonus-body{
+    display:grid;
+    grid-template-columns:repeat(2,minmax(0,1fr));
+    gap:12px;
+    padding:14px;
+    background:#041a32;
 }
 
-.overview-panel .bonus-header strong{
-    color:#fff;
-
-    font-size:10px;
-
-    letter-spacing:.7px;
-}
-
-.overview-panel .bonus-body{
-    padding:10px;
-
-    gap:9px;
-}
-
-.overview-panel .bonus-item{
-    padding:10px;
-
-    background:
-        linear-gradient(
-            145deg,
-            #092544,
-            #061a33
-        );
-
+/* KOTAK BONUS */
+.overview-panel .bonus-weekly-panel .bonus-item{
+    min-width:0;
+    padding:13px;
+    background:linear-gradient(145deg,#092544,#061a33);
     border:1px solid #18517f;
-
-    border-radius:10px;
-
-    box-shadow:none;
+    border-radius:8px;
 }
 
-.overview-panel .bonus-item:first-child,
-.overview-panel .bonus-item:last-child{
-    border-color:#18517f;
-
-    box-shadow:none;
+/* PAYMENT GRID */
+.overview-panel > .payment-grid{
+    display:grid;
+    grid-template-columns:repeat(2,minmax(0,1fr));
+    gap:18px;
+    margin:0 24px 14px !important;
+    padding:0;
 }
 
-.overview-panel .bonus-item-title{
-    color:#c8e2f5;
-
-    font-size:9px;
-
-    letter-spacing:.7px;
+/* PANEL WITHDRAW DAN QRIS */
+.overview-panel .payment-grid > .payment-panel{
+    min-width:0;
+    margin:0;
+    background:linear-gradient(145deg,#081f3c,#04162d);
+    border:1px solid #18517f;
+    border-radius:11px;
+    overflow:hidden;
 }
 
-.overview-panel .bonus-input-area select,
-.overview-panel .bonus-periode input,
-.overview-panel .bonus-input-area > input[type="text"]{
-    background:#031426;
-
-    border-color:#174b76;
-
-    color:#dff2ff;
+/* JARAK ISI PAYMENT DARI BORDER */
+.overview-panel .payment-grid .payment-content{
+    padding:12px;
+    background:#041a32;
 }
 
-.overview-panel .bonus-input-area select:focus,
-.overview-panel .bonus-periode input:focus,
-.overview-panel .bonus-input-area > input[type="text"]:focus{
-    border-color:#18bdf5;
-
-    box-shadow:
-        0 0 9px rgba(23,200,255,.07);
+/* BATASI GARIS TABEL */
+.overview-panel .payment-grid .payment-row{
+    min-width:0;
 }
 
-.overview-panel .bonus-periode span{
-    color:#7faed1;
+/* HEADER PAYMENT */
+.overview-panel .payment-grid .payment-header{
+    border-radius:0;
+}
+
+/* JARAK ACTION */
+.overview-panel .payment-grid .action-bar{
+    margin:0;
+}
+
+/* SECTION LABEL */
+.overview-panel > .section-label{
+    margin:0 24px 10px;
+}
+
+/* MOBILE */
+@media(max-width:700px){
+
+    .overview-panel > .main-form{
+        margin:0 10px 12px;
+    }
+
+    .overview-panel > .bonus-weekly-panel{
+        margin:0 12px 18px !important;
+    }
+
+    .overview-panel > .payment-grid{
+        grid-template-columns:1fr;
+        gap:14px;
+        margin:0 12px 14px !important;
+    }
+
+    .overview-panel > .section-label{
+        margin:0 12px 10px;
+    }
+
+    .overview-panel .bonus-weekly-panel .bonus-body{
+        grid-template-columns:1fr;
+        gap:10px;
+        padding:12px;
+    }
+
+    .overview-panel .payment-grid .payment-content{
+        padding:9px;
+        overflow-x:auto;
+    }
+
+    .overview-panel .payment-grid .payment-row{
+        min-width:500px;
+    }
 }
 
 
@@ -2113,22 +2221,21 @@ body{
    COPY BUTTON WIDTH
 ========================================================= */
 
-.overview-panel .action-bar .copy{
-    min-width:auto;
+.overview-panel .action-bar button,
+.payment-panel .action-bar button{
+    width:100px !important;
+    min-width:100px !important;
+    height:30px !important;
 
-    width:auto;
+    padding:0 !important;
 
+    flex-shrink:0;
+    white-space:nowrap;
+
+    display:inline-flex;
+    align-items:center;
     justify-content:center;
 }
-
-.payment-panel .action-bar .copy{
-    min-width:82px;
-
-    width:82px;
-
-    justify-content:center;
-}
-
 
 /* =========================================================
    SCROLLBAR
@@ -2295,7 +2402,7 @@ body{
     <div class="dashboard-brand">
 
         <img
-            src="https://i.ibb.co.com/JRBdFWTj/7e0037f3-bfe1-4732-9763-9912761b1ba7.gif"
+            src="https://www.image2url.com/r2/default/gifs/1796676810287-a2189e09-d311-4091-a08f-ff855df3733c.gif"
             alt="Logo MINITOTO"
             class="dashboard-logo"
         >
@@ -2416,76 +2523,91 @@ body{
 
     </div>
 
-    <!-- BONUS MINGGUAN -->
-    <div class="bonus-panel">
 
-        <div class="bonus-header">
-            <strong>BONUS MINGGUAN</strong>
-        </div>
+<!-- BONUS MINGGUAN -->
 
-        <div class="bonus-body">
+<section class="bonus-panel bonus-weekly-panel">
 
-            <div class="bonus-item">
-                <div class="bonus-item-title">BONUS 1</div>
-
-                <div class="bonus-input-area">
-
-                    <select id="jenisBonus">
-                        <option value="">-- Pilih Bonus --</option>
-                        <option>BONUS ROLLINGAN SLOT GAME + LIVE GAME</option>
-                        <option>BONUS CASHBACK LIVE GAME</option>
-                        <option>BONUS REFFERAL SLOT GAME + LIVE GAME</option>
-                        <option>BONUS CASHBACK SPORT GAME</option>
-                        <option>BONUS CASHBACK PRAGMATIC PLAY</option>
-                        <option>BONUS CASHBACK SLOT GAME</option>
-                    </select>
-
-                    <div class="bonus-periode">
-                        <input type="date" id="cashbackAwal" onchange="updatePeriode()">
-                        <span>s/d</span>
-                        <input type="date" id="cashbackAkhir" onchange="updatePeriode()">
-                    </div>
-
-                    <input type="text" id="cashback" placeholder="Nominal">
-
-                </div>
+    <div class="payment-header">
+        <div class="payment-name">
+            <div class="payment-symbol qris-symbol">
+                BN
             </div>
 
-            <div class="bonus-item">
-                <div class="bonus-item-title">BONUS 2</div>
-
-                <div class="bonus-input-area">
-
-                    <select id="jenisBonus2">
-                        <option value="">-- Pilih Bonus --</option>
-                        <option>BONUS ROLLINGAN SLOT GAME + LIVE GAME</option>
-                        <option>BONUS CASHBACK LIVE GAME</option>
-                        <option>BONUS REFFERAL SLOT GAME + LIVE GAME</option>
-                        <option>BONUS CASHBACK SPORT GAME</option>
-                        <option>BONUS CASHBACK PRAGMATIC PLAY</option>
-                        <option>BONUS CASHBACK SLOT GAME</option>
-                    </select>
-
-                    <div class="bonus-periode">
-                        <input type="date" id="cashbackAwal2" onchange="updatePeriode2()">
-                        <span>s/d</span>
-                        <input type="date" id="cashbackAkhir2" onchange="updatePeriode2()">
-                    </div>
-
-                    <input type="text" id="cashback2" placeholder="Nominal">
-
-                </div>
+            <div>
+                <strong>BONUS MINGGUAN</strong>
+                <span>DAFTAR BONUS</span>
             </div>
-
         </div>
     </div>
 
+    <div class="bonus-body">
+
+        <!-- BONUS 1 -->
+        <div class="bonus-item">
+
+            <div class="bonus-item-title">BONUS 1</div>
+
+            <div class="bonus-input-area">
+
+                <select id="jenisBonus">
+                    <option value="">-- Pilih Bonus --</option>
+                    <option>BONUS ROLLINGAN SLOT GAME + LIVE GAME</option>
+                    <option>BONUS CASHBACK LIVE GAME</option>
+                    <option>BONUS REFFERAL SLOT GAME + LIVE GAME</option>
+                    <option>BONUS CASHBACK SPORT GAME</option>
+                    <option>BONUS CASHBACK PRAGMATIC PLAY</option>
+                    <option>BONUS CASHBACK SLOT GAME</option>
+                </select>
+
+                <div class="bonus-periode">
+                    <input type="date" id="cashbackAwal" onchange="updatePeriode()">
+                    <span>s/d</span>
+                    <input type="date" id="cashbackAkhir" onchange="updatePeriode()">
+                </div>
+
+                <input type="text" id="cashback" placeholder="Nominal">
+
+            </div>
+        </div>
+
+        <!-- BONUS 2 -->
+        <div class="bonus-item">
+
+            <div class="bonus-item-title">BONUS 2</div>
+
+            <div class="bonus-input-area">
+
+                <select id="jenisBonus2">
+                    <option value="">-- Pilih Bonus --</option>
+                    <option>BONUS ROLLINGAN SLOT GAME + LIVE GAME</option>
+                    <option>BONUS CASHBACK LIVE GAME</option>
+                    <option>BONUS REFFERAL SLOT GAME + LIVE GAME</option>
+                    <option>BONUS CASHBACK SPORT GAME</option>
+                    <option>BONUS CASHBACK PRAGMATIC PLAY</option>
+                    <option>BONUS CASHBACK SLOT GAME</option>
+                </select>
+
+                <div class="bonus-periode">
+                    <input type="date" id="cashbackAwal2" onchange="updatePeriode2()">
+                    <span>s/d</span>
+                    <input type="date" id="cashbackAkhir2" onchange="updatePeriode2()">
+                </div>
+
+                <input type="text" id="cashback2" placeholder="Nominal">
+
+            </div>
+        </div>
+
+    </div>
+
     <div class="action-bar">
-        <button class="copy" onclick="copyRekap1(this)">📋 COPY REKAP</button>
+        <button class="copy" onclick="copyRekap1(this)">COPY</button>
         <button class="reset" onclick="resetRekap()">RESET</button>
     </div>
 
 </section>
+
 
 
 <!-- =====================================================
@@ -2656,7 +2778,7 @@ body{
             class="copy"
             onclick="copyPga(this)"
         >
-            📋 COPY
+            COPY
         </button>
 
         <button
@@ -2848,7 +2970,7 @@ body{
             class="copy"
             onclick="copyQris(this)"
         >
-            📋 COPY
+            COPY
         </button>
 
         <button
