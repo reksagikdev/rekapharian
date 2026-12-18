@@ -2682,91 +2682,106 @@ body{
         </div>
 
 
-        <!-- WITHDRAW -->
 
-        <div class="payment-row">
+<!-- WD VANSON -->
 
-            <div class="payment-label">
-                WITHDRAW VANSON
-            </div>
+<div class="payment-row">
 
-            <div class="payment-input">
+    <div class="payment-label">
+        WD VANSON
+    </div>
 
-                <input
-                    type="text"
-                    id="depoPgaTotal"
-                >
+    <div class="payment-input">
+        <input
+            type="text"
+            id="wdVansonTotal"
+        >
+    </div>
 
-            </div>
+    <div class="payment-trx">
+        <input
+            type="text"
+            id="wdVansonTrx"
+        >
+    </div>
 
-            <div class="payment-trx">
-
-                <input
-                    type="text"
-                    id="depoPgaTrx"
-                >
-
-            </div>
-
-        </div>
+</div>
 
 
-        <!-- WITHDRAW -->
+<!-- WITHDRAW PGA -->
 
-        <div class="payment-row">
+<div class="payment-row">
 
-            <div class="payment-label">
-                WITHDRAW PGA
-            </div>
+    <div class="payment-label">
+        WITHDRAW PGA
+    </div>
 
-            <div class="payment-input">
+    <div class="payment-input">
+        <input
+            type="text"
+            id="wdPgaTotal"
+        >
+    </div>
 
-                <input
-                    type="text"
-                    id="wdPgaTotal"
-                >
+    <div class="payment-trx">
+        <input
+            type="text"
+            id="wdPgaTrx"
+        >
+    </div>
 
-            </div>
-
-            <div class="payment-trx">
-
-                <input
-                    type="text"
-                    id="wdPgaTrx"
-                >
-
-            </div>
-
-        </div>
+</div>
 
 
-        <!-- PENCAIRAN -->
+<!-- WITHDRAW ELITE -->
 
-        <div class="payment-row">
+<div class="payment-row">
 
-            <div class="payment-label">
-                PENCAIRAN PGA
-            </div>
+    <div class="payment-label">
+        WITHDRAW ELITE
+    </div>
 
-            <div class="payment-input">
+    <div class="payment-input">
+        <input
+            type="text"
+            id="wdEliteTotal"
+        >
+    </div>
 
-                <input
-                    type="text"
-                    id="cairTotal"
-                >
+    <div class="payment-trx">
+        <input
+            type="text"
+            id="wdEliteTrx"
+        >
+    </div>
 
-            </div>
+</div>
 
-            <div class="payment-trx">
 
-                <input
-                    type="text"
-                    id="cairTrx"
-                >
+<!-- PENCAIRAN PGA -->
 
-            </div>
+<div class="payment-row">
 
-        </div>
+    <div class="payment-label">
+        PENCAIRAN PGA
+    </div>
+
+    <div class="payment-input">
+        <input
+            type="text"
+            id="cairTotal"
+        >
+    </div>
+
+    <div class="payment-trx">
+        <input
+            type="text"
+            id="cairTrx"
+        >
+    </div>
+
+</div>
+
 
 
     </div>
@@ -3326,6 +3341,7 @@ ${utama}`;
    COPY PGA
 ========================================================= */
 
+
 function copyPga(btn){
 
     let txt = "";
@@ -3333,27 +3349,29 @@ function copyPga(btn){
     const tanggal =
         document.querySelector(".tgl").innerText;
 
-    // WITHDRAW VANSON
-    let depoTotal =
-        document.getElementById("depoPgaTotal").value;
 
-    let depoTrx =
-        document.getElementById("depoPgaTrx").value;
+    // WD VANSON
+    let vansonTotal =
+        document.getElementById("wdVansonTotal").value;
 
-    if(depoTotal || depoTrx){
+    let vansonTrx =
+        document.getElementById("wdVansonTrx").value;
 
-        txt += `WITHDRAW VANSON TANGGAL ${tanggal}\n\n`;
+    if(vansonTotal || vansonTrx){
 
-        if(depoTotal){
-            txt += `TOTAL : ${depoTotal}\n`;
+        txt += `WD VANSON TANGGAL ${tanggal}\n\n`;
+
+        if(vansonTotal){
+            txt += `TOTAL : ${vansonTotal}\n`;
         }
 
-        if(depoTrx){
-            txt += `TRX : ${depoTrx}\n`;
+        if(vansonTrx){
+            txt += `TRX : ${vansonTrx}\n`;
         }
 
         txt += "\n\n";
     }
+
 
     // WITHDRAW PGA
     let wdTotal =
@@ -3377,6 +3395,30 @@ function copyPga(btn){
         txt += "\n\n";
     }
 
+
+    // WITHDRAW ELITE
+    let eliteTotal =
+        document.getElementById("wdEliteTotal").value;
+
+    let eliteTrx =
+        document.getElementById("wdEliteTrx").value;
+
+    if(eliteTotal || eliteTrx){
+
+        txt += `WITHDRAW ELITE TANGGAL ${tanggal}\n\n`;
+
+        if(eliteTotal){
+            txt += `TOTAL : ${eliteTotal}\n`;
+        }
+
+        if(eliteTrx){
+            txt += `TRX : ${eliteTrx}\n`;
+        }
+
+        txt += "\n\n";
+    }
+
+
     // PENCAIRAN PGA
     let cairTotalValue =
         document.getElementById("cairTotal").value;
@@ -3397,9 +3439,11 @@ function copyPga(btn){
         }
     }
 
+
     copyText(txt.trim());
 
     tombolCopy(btn);
+
 }
 
 /* =========================================================
@@ -3593,20 +3637,23 @@ function resetRekap(){
 
 function resetPga(){
 
-    document.getElementById("depoPgaTotal").value = "";
+    // WD VANSON
+    document.getElementById("wdVansonTotal").value = "";
+    document.getElementById("wdVansonTrx").value = "";
 
-    document.getElementById("depoPgaTrx").value = "";
-
+    // WITHDRAW PGA
     document.getElementById("wdPgaTotal").value = "";
-
     document.getElementById("wdPgaTrx").value = "";
 
-    document.getElementById("cairTotal").value = "";
+    // WITHDRAW ELITE
+    document.getElementById("wdEliteTotal").value = "";
+    document.getElementById("wdEliteTrx").value = "";
 
+    // PENCAIRAN PGA
+    document.getElementById("cairTotal").value = "";
     document.getElementById("cairTrx").value = "";
 
 }
-
 
 /* =========================================================
    RESET QRIS
