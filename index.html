@@ -250,12 +250,27 @@ body{
 
     margin-right:6px;
 
+    flex-shrink:0;
     border-radius:50%;
 
     background:#18d9a5;
 
     box-shadow:
-        0 0 8px rgba(24,217,165,.65);
+        0 0 8px rgba(24,217,165,.8);
+
+    animation:statusBlink 1.2s infinite ease-in-out;
+}
+
+@keyframes statusBlink{
+    0%,100%{
+        opacity:1;
+        box-shadow:0 0 8px rgba(24,217,165,.8);
+    }
+
+    50%{
+        opacity:.25;
+        box-shadow:0 0 2px rgba(24,217,165,.2);
+    }
 }
 
 
@@ -402,14 +417,16 @@ body{
     width:6px;
     height:6px;
 
+    flex-shrink:0;
     border-radius:50%;
 
     background:#18d9a5;
 
     box-shadow:
-        0 0 8px rgba(24,217,165,.55);
-}
+        0 0 8px rgba(24,217,165,.8);
 
+    animation:statusBlink 1.2s infinite ease-in-out;
+}
 
 /* =========================================================
    SUMMARY CARDS
@@ -2384,7 +2401,130 @@ body{
         width:140px;
     }
 }
+/* =====================================================
+   KOTAK 1 - OVERVIEW + BONUS MINGGUAN
+===================================================== */
 
+.overview-panel{
+    margin-bottom:14px !important;
+    padding:0 !important;
+
+    background:linear-gradient(
+        145deg,
+        #071d39,
+        #04152b
+    ) !important;
+
+    border:1px solid #165082 !important;
+    border-radius:11px !important;
+
+    overflow:hidden !important;
+    box-shadow:0 10px 32px rgba(0,48,105,.18) !important;
+}
+
+
+/* =====================================================
+   KOTAK 2 - WITHDRAW + DEPOSIT
+===================================================== */
+
+.payment-group-panel{
+    display:block;
+    margin-bottom:14px !important;
+    padding:0 !important;
+
+    background:linear-gradient(
+        145deg,
+        #071d39,
+        #04152b
+    ) !important;
+
+    border:1px solid #165082 !important;
+    border-radius:11px !important;
+
+    overflow:hidden !important;
+    box-shadow:0 10px 32px rgba(0,48,105,.18) !important;
+}
+
+
+/* JARAK JUDUL PAYMENT */
+
+.payment-group-panel > .section-label{
+    margin:14px 24px 10px !important;
+}
+
+
+/* JARAK PANEL WITHDRAW DAN DEPOSIT */
+
+.payment-group-panel > .payment-grid{
+    margin:0 24px 14px !important;
+}
+
+
+/* MOBILE */
+
+@media(max-width:700px){
+
+    .payment-group-panel > .section-label{
+        margin:12px 12px 10px !important;
+    }
+
+    .payment-group-panel > .payment-grid{
+        grid-template-columns:1fr;
+        gap:14px;
+        margin:0 12px 14px !important;
+    }
+
+}
+/* =====================================================
+   ATUR POSISI DAN JARAK KOTAK PEMBUNGKUS
+===================================================== */
+
+/* KOTAK OVERVIEW + BONUS */
+
+.overview-panel{
+    padding:14px 8px 4px !important;
+}
+
+/* KOTAK WITHDRAW + DEPOSIT */
+
+.payment-group-panel{
+    padding:14px 8px 4px !important;
+}
+
+/* JARAK ISI OVERVIEW */
+
+.overview-panel > .main-form{
+    margin-left:6px !important;
+    margin-right:6px !important;
+}
+
+/* JARAK BONUS MINGGUAN */
+
+.overview-panel > .bonus-weekly-panel{
+    margin-left:6px !important;
+    margin-right:6px !important;
+}
+
+/* JARAK WITHDRAW DAN DEPOSIT */
+
+.payment-group-panel > .section-label{
+    margin-left:6px !important;
+    margin-right:6px !important;
+}
+
+.payment-group-panel > .payment-grid{
+    margin-left:6px !important;
+    margin-right:6px !important;
+}
+/* SAMAKAN LEBAR KOTAK OVERVIEW DENGAN KOTAK BAWAH */
+
+.overview-panel > .main-form{
+    width:calc(100% - 12px) !important;
+    max-width:none !important;
+    margin-left:6px !important;
+    margin-right:6px !important;
+    box-sizing:border-box !important;
+}
 </style>
 </head>
 
@@ -2439,7 +2579,8 @@ body{
 
 <section class="dashboard-panel overview-panel">
 
-    <div class="panel-header">
+    <div class="main-form">
+	    <div class="panel-header">
         <div class="panel-title">
             <div class="panel-icon">≡</div>
             <div>
@@ -2448,8 +2589,6 @@ body{
             </div>
         </div>
     </div>
-
-    <div class="main-form">
 
         <div class="form-row">
             <div class="form-label">MEMBER AKTIF</div>
@@ -2608,6 +2747,15 @@ body{
 
 </section>
 
+</section>
+<!-- SELESAI KOTAK OVERVIEW + BONUS -->
+
+
+<!-- =====================================================
+     KOTAK KEDUA - WITHDRAW + DEPOSIT
+===================================================== -->
+
+<section class="dashboard-panel payment-group-panel">
 
 
 <!-- =====================================================
@@ -2998,6 +3146,8 @@ body{
     </div>
 
 </section>
+</section>
+
 
 </div>
 
